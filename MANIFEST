@@ -7,5 +7,4 @@ lib/PDL/ML/A2A/AgentCard.pm
 lib/PDL/ML/A2A/Server.pm
 lib/PDL/ML/A2A/Client.pm
 lib/PDL/ML/A2A/Transport/GRPC.pm
-t/00-load.t
 t/01-a2a.t

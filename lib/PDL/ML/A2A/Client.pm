@@ -16,7 +16,7 @@ sub new {
     (my $base = $args{base_url}) =~ s{/$}{};
     return bless {
         base_url => $base,
-        http     => $args{http} // HTTP::Tiny->new(timeout => 30),
+        http     => $args{http} // HTTP::Tiny->new(timeout => 30, verify_SSL => 1),
         next_id  => 1,
     }, $class;
 }

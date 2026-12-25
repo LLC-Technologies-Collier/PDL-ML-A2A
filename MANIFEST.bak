@@ -11,3 +11,6 @@ Makefile.PL
 MANIFEST
 README.md
 t/01-a2a.t
+LICENSE
+.perlcriticrc
+xt/01-critic.t

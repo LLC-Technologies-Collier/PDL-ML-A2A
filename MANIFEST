@@ -8,3 +8,4 @@ lib/PDL/ML/A2A/Server.pm
 lib/PDL/ML/A2A/Client.pm
 lib/PDL/ML/A2A/Transport/GRPC.pm
 t/01-a2a.t
+t/pdldoc.t

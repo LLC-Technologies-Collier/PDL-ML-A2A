@@ -51,3 +51,90 @@ sub get_task    { my ($self, $id)     = @_; return $self->rpc('tasks/get', { id 
 sub cancel_task { my ($self, $id)     = @_; return $self->rpc('tasks/cancel', { id => $id }); }
 
 1;
+
+__END__
+
+=head1 NAME
+
+PDL::ML::A2A::Client - HTTP client for the Agent-to-Agent protocol
+
+=head1 DESCRIPTION
+
+Sends tasks to an agent as JSON-RPC 2.0 requests over HTTP. All the methods that
+contact the server die if the request fails or the server returns an error.
+
+=head1 METHODS
+
+=head2 new
+
+=for ref
+
+Make a client for the agent at a base URL.
+
+=for usage
+
+    my $client = PDL::ML::A2A::Client->new(base_url => 'http://localhost:8080');
+
+C<http> takes an object to use in place of L<HTTP::Tiny> with a 30-second
+timeout. It needs C<get> and C<post> methods like those of L<HTTP::Tiny>.
+
+=head2 fetch_agent_card
+
+=for ref
+
+Download the agent's card.
+
+=for usage
+
+    my $card = $client->fetch_agent_card;
+
+Reads C</.well-known/agent.json> under the base URL, and returns a
+L<PDL::ML::A2A::AgentCard>.
+
+=head2 rpc
+
+=for ref
+
+Call any JSON-RPC method and return its result.
+
+=for usage
+
+    my $result = $client->rpc($method, \%params);
+
+=head2 send_task
+
+=for ref
+
+Send a task to the agent.
+
+=for usage
+
+    my $task = $client->send_task({ id => 'task-1', message => \%message });
+
+Returns the task as a hashref. See L<PDL::ML::A2A::Server/handle_message>.
+
+=head2 get_task
+
+=for ref
+
+Look up a task by its ID.
+
+=for usage
+
+    my $task = $client->get_task($id);
+
+=head2 cancel_task
+
+=for ref
+
+Ask the agent to cancel a task.
+
+=for usage
+
+    my $task = $client->cancel_task($id);
+
+=head1 COPYRIGHT AND LICENSE
+
+Copyright (c) 2026 by Google LLC. Same terms as Perl itself.
+
+=cut

@@ -91,3 +91,65 @@ sub handle_message {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+PDL::ML::A2A::Server - Task handling for an Agent-to-Agent server
+
+=head1 DESCRIPTION
+
+Turns Agent-to-Agent requests into calls to your code. It does no networking:
+pass each request to L</handle_message> from a web server, or use
+L<PDL::ML::A2A::Transport::GRPC>. Tasks are kept in memory.
+
+=head1 METHODS
+
+=head2 new
+
+=for ref
+
+Make a server around a handler.
+
+=for usage
+
+    my $server = PDL::ML::A2A::Server->new(
+        agent_card => $card,
+        handler    => sub { my ($task) = @_; return { text => 'done' } },
+    );
+
+The handler gets the task hashref, and returns either text or a hashref with a
+C<text> key. If it dies, the task's state becomes C<failed>.
+
+=head2 agent_card
+
+=for ref
+
+Return the agent card given to new.
+
+=for usage
+
+    my $card = $server->agent_card;
+
+=head2 handle_message
+
+=for ref
+
+Handle one JSON-RPC request and return the response.
+
+=for usage
+
+    my $response = $server->handle_message($json_or_hashref);
+
+Takes JSON text or a hashref, and returns a hashref. The methods are
+C<tasks/send>, which runs the handler and returns when it has finished,
+C<tasks/get>, and C<tasks/cancel>. A task is a hashref with C<id>, C<status>,
+C<message>, and C<artifacts>. Errors are returned in the response's C<error>
+key.
+
+=head1 COPYRIGHT AND LICENSE
+
+Copyright (c) 2026 by Google LLC. Same terms as Perl itself.
+
+=cut
